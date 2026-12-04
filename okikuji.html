@@ -13,11 +13,22 @@
   <button id="drawBtn">おみくじを引く</button>
   <div id="result">？</div>
 <script>
-  const omikuji=["大吉","中吉","小吉","吉","末吉","凶","大凶"];
+  const omikuji=[
+    {fortune:"大吉",detail:"力が手に入るでしょう"}
+    {fortune:"中吉",detail:"あなたが進む先の信号が3日間ずっと青になります"}
+    {fortune:"吉",detail:"吉と中吉ってどっちが上なん"}
+    {fortune:"小吉",detail:"大凶じゃないだけましだろ文句言うな"            
+    {fortune:"末吉",detail:"バイトのシフトがしばらくの間ほとんど入れられなくなった後、大量にシフトが入るでしょう"}          
+     {fortune:"凶",detail:"バ先に嫌いな教授がやってくるでしょう"}
+     {fortune:"大凶"detail:"知らないおじさんにめっちゃ好かれそう"}
+                ];
   const btn=document.getElementById("drawBtn");
   const result=document.getElementById("result");
-  btn.addEventListener("click",()=>{const index=Math.floor(Math.random()*omikuji.length);
-                                    result.textContent=omikuji[index];});
+  const message=document.getElementById("message")
+ btn.addEventListener("click",()=>{const index=Math.floor(Math.random()*omikuji.length);
+   const item=omikuji[index];
+   result.textContent=item.fortune;
+   message.textContent=item.detail;}); 
 </script>  
 </body>
 </html>
